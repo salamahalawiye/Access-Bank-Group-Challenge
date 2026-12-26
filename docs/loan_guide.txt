@@ -1,0 +1,48 @@
+[G1] Loan Risk and Financial Literacy Guide
+What can a loan risk estimate tell me? It gives a broad indication of repayment risk based on the information available to the model. Affordability is a separate question. It concerns whether a particular repayment would fit into a budget after other commitments.
+This assistant can explain financial concepts, interpret a risk estimate and answer questions about the Salary Advance FAQ. It has no access to bank records. It cannot submit a loan application, check its status, approve a loan or reject one.
+
+[G2] What information does a risk estimate use?
+The six inputs are age in whole years, monthly income in naira, the requested loan amount in naira, credit score, completed years of employment and number of dependants. The assistant calculates the debt ratio automatically.
+For example, a 35-year-old applicant earning ₦300,000 a month might request ₦1,800,000, have a credit score of 650, have worked for seven years and support two dependants. The requested amount is the full sum the applicant wants to borrow. It differs from the amount due each month. General questions about loan terms or risk labels require no applicant details.
+
+[G3] How is the debt ratio calculated?
+Here, the debt ratio compares the requested loan amount with one year of income. Multiply monthly income by 12, divide the requested amount by that annual figure and round the result to three decimal places. Monthly income must be greater than zero.
+At ₦300,000 a month, annual income is ₦3,600,000. A request for ₦1,800,000 gives a ratio of 0.500. A request for ₦3,600,000 gives 1.000. A ratio above 1 means the amount requested exceeds a year's income.
+A ratio of 0.500 means the request equals half a year's income. It does not mean half of each pay cheque will go towards repayment. This calculation uses neither the interest rate nor the repayment schedule.
+
+[G4] What do class 1 and class 0 mean?
+Class 1 means the model estimates higher risk. Class 0 means it estimates lower risk. The numbers identify categories. A 1 does not mean a 100% chance of default, and a 0 does not mean zero risk.
+Either estimate can be wrong. Someone classified as higher risk may repay on time, while someone classified as lower risk may struggle to repay. A lower-risk result does not guarantee approval, and a higher-risk result does not mean a bank has rejected an application.
+
+[G5] Can the Salary Advance FAQ tell me what rate I will get?
+The Salary Advance FAQ describes the product terms published in that document. It covers questions such as how repayment works and whether early repayment is possible. Published terms can change.
+A rate or borrowing limit quoted in the FAQ cannot establish the rate or amount a particular applicant would receive today. A risk classification also cannot establish eligibility or confirm a personal offer. For current terms or an individual offer, contact Access Bank through its official channels.
+
+[G6] Why can two applicants with the same income get different results?
+The model considers seven values together. Age, monthly income, loan amount, credit score, employment years and number of dependants are the six inputs. The seventh value is the debt ratio, calculated from the amount requested and monthly income.
+Consider two applicants who each earn ₦300,000 a month. One requests ₦900,000 and the other requests ₦2,700,000. Their debt ratios are 0.250 and 0.750 respectively. Even with the same income, the model sees different loan amounts and ratios. The two requests could still receive the same risk label.
+
+[G7] What does a credit score tell me?
+A credit score summarises aspects of a person's credit history in a single number. Creditworthiness is the broader question of how likely someone is to meet their repayment obligations. A score alone cannot show how much money remains after household expenses.
+The assistant accepts whole-number scores from 300 to 850. That range describes the values it can process. A score of 650 falls within the range, but this guide gives no minimum score for loan approval. The assistant cannot look up a credit report or explain how a particular score was calculated.
+
+[G8] How do employment history and dependants affect affordability?
+Years of employment describe how long someone has worked. They do not show how regular the person's income is. Two people with seven years of employment could have very different monthly earnings or periods without pay.
+A dependant is someone who relies on the applicant for financial support. The number of dependants gives no detail about the cost of that support. Two households with the same income and number of dependants may spend different amounts on rent, food, education and existing repayments. The risk estimate has no detailed household budget from which to calculate what either household can afford.
+
+[G9] What is the difference between a missed payment, default and predicted risk?
+A missed payment means a scheduled payment was not made when due. The loan agreement sets out when a failure to meet repayment obligations counts as default. A repayment date, an outstanding balance and a risk estimate each answer a different question.
+A higher-risk prediction alone provides no evidence that a payment has been missed or a loan is in default. The assistant cannot see payment history, verify an outstanding balance or confirm whether a payment has reached a lender.
+
+[G10] Can a model with high accuracy still miss higher-risk cases?
+Yes. Overall accuracy counts correct classifications across all cases. When one class is much more common, the overall figure can hide mistakes in the smaller group.
+For example, consider 500 cases with 464 labelled lower risk and 36 labelled higher risk. Calling every case lower risk would give 464 correct answers, or 92.8% accuracy, while missing all 36 higher-risk cases. This example illustrates why overall accuracy alone is incomplete. The 92.8% figure says nothing about an individual's chance of repayment or the reliability of a particular prediction.
+
+[G11] Why did the model give me this classification?
+The label tells you which category the model selected. It does not identify the deciding factor or show how much each input contributed. For example, a higher-risk result for a request above one year's income does not prove the debt ratio caused that result.
+An incorrect income or a misplaced zero in the loan amount changes the information the model receives. Even with correct inputs, the estimate cannot account for details outside those inputs, such as a recent change in household expenses. A change in one value does not guarantee a different classification.
+
+[G12] What financial information should I keep private?
+Questions about credit scores, debt ratios, risk labels and product terms can be answered without identifying you. A risk estimate requires six numerical inputs, but no name, phone number, address, bank account number or Bank Verification Number (BVN). Income and credit scores are sensitive even without a name.
+Keep personal financial records private. Avoid sharing bank statements, identity documents or screenshots containing account details with the assistant. Never share a PIN, password or one-time passcode. For help with a specific account or transaction, use the bank's official support channels.

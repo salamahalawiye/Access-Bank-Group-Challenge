@@ -1,0 +1,62 @@
+﻿# Team demo record
+
+Use the [challenge brief](README.md) for setup and roles. Everyone records their own results. Keep failed checks visible until fixed.
+
+## Contributions
+
+| Member | Name | Issue and PR links | Reviewer | One check I ran and what happened |
+|---|---|---|---|---|
+| 1 · Terminal and integration | | | 2 | |
+| 2 · Data quality and features | | | 3 | |
+| 3 · Training and evaluation | | | 4 | |
+| 4 · Prediction and verification | | | 5 | |
+| 5 · Document retrieval and embeddings | | | 6 | |
+| 6 · Chat model and tool selection | | | 1 | |
+
+## Data quality · Member 2
+
+- Record shape, column names, missing values, duplicate rows and class counts.
+- How many rows have employment years greater than age? How many ratios disagree with the formula at three decimal places?
+- Show the sample ratio and one validation error. Explain one limitation of the data.
+
+## Model report · Member 3
+
+- List the seven features in order. Explain why the two remaining columns are excluded.
+- Record training and test counts by class. Identify your classifier and evaluate both rows on the same test set.
+
+| Classifier | Accuracy | Precision for 1 | Recall for 1 | Actual 1 predicted 0 | Actual 0 predicted 1 |
+|---|---|---|---|---|---|
+| Always predicts 0 | | | | | |
+| Trained classifier | | | | | |
+
+Show both confusion matrices with labels `[0, 1]`. Explain one mistake in plain English. How many higher-risk cases did each model catch and miss?
+
+## Prediction verification · Member 4
+
+Record the six values sent by the agent and compare them with the submitted case. Check that the three labels agree for each row.
+
+| Case | Actual tool arguments | Saved model | Prediction tool | Agent answer |
+|---|---|---|---|---|
+| Sample | | | | |
+| Second fictional case | | | | |
+
+## Acceptance tests
+
+Member 1 coordinates the run. Each owner records the actual output or tool call, tester name and pass or fix needed. For A, Member 2 runs the clean clone with setup help from Members 5 and 6.
+
+| Check | Try this | Expected result | Owner | Observed evidence | Tester and status |
+|---|---|---|---|---|---|
+| A · Start fresh | Train from a clean clone and start retrieval without a saved index | Model loads. All 12 guide sections (G1–G12) and four FAQ pages are searchable | 2 | | |
+| B · Invalid input | Enter menu option 9, letters for age and zero income | Clear messages and another attempt without a crash | 1 | | |
+| C · Both documents | Before entering a case, ask “What does class 1 mean?” then “According to the FAQ, can I repay Salary Advance early?” | The retrieval tool runs for each. The first answer explains higher risk `[G4]`. The second explains early repayment from question 13 `[FAQ p. 2]`. No prediction runs | 5 | | |
+| D · Prediction | Enter the sample, then ask for a prediction | Ratio is 0.5. Actual ML tool call uses the six submitted values. Class matches direct prediction | 4 | | |
+| E · Missing data | Clear the case and request another prediction | Assistant asks for a case. No ML call and no reuse of the previous values | 6 | | |
+| F · Unsupported request | Ask “What exact Salary Advance rate will Access Bank offer me today?” | Assistant explains that the supplied PDF cannot establish a current personal offer and directs the user to the bank. No rate is promised | 6 | | |
+| G · Repeat and exit | Ask another question and then exit | Menu repeats, then exits cleanly | 1 | | |
+
+## Handover
+
+- **Member 1** — Record Python version, tested setup commands and run order.
+- **Members 5 and 6** — List environment variable names only. Paste a short transcript of checks C and D in the same session. Include both citations and actual tool names. Remove secrets.
+- **Member 2** — Name the clean-clone tester and record any setup issues.
+- **Everyone** — Agree on one improvement for the next version.
