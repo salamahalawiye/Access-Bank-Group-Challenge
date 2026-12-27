@@ -21,13 +21,21 @@ Use the [challenge brief](README.md) for setup and roles. Everyone records their
 
 ## Model report · Member 3
 
-- List the seven features in order. Explain why the two remaining columns are excluded.
-- Record training and test counts by class. Identify your classifier and evaluate both rows on the same test set.
+Features in order: age, income, loan_amount, credit_score, employment_years, num_dependants, debt_ratio. Excluded: high_risk (the answer) and default_amount (unknown for a new case).
 
-| Classifier         | Accuracy | Precision for 1 | Recall for 1 | Actual 1 predicted 0 | Actual 0 predicted 1 |
-| ------------------ | -------- | --------------- | ------------ | -------------------- | -------------------- |
-| Always predicts 0  |          |                 |              |                      |                      |
-| Trained classifier |          |                 |              |                      |                      |
+Training: 371 class 0, 29 class 1. Test: 93 class 0, 7 class 1.
+Classifier: DecisionTreeClassifier(random_state=42).
+
+| Classifier | Accuracy | Precision for 1 | Recall for 1 | Actual 1 predicted 0 | Actual 0 predicted 1 |
+|---|---|---|---|---|---|
+| Always predicts 0 | 0.93 | 0.00 (never predicts 1) | 0.00 | 7 | 0 |
+| Trained classifier | 0.89 | 0.17 | 0.14 | 6 | 5 |
+
+Confusion matrices, labels [0, 1] (rows are actual, columns are predicted):
+- Always 0: [[93, 0], [7, 0]], caught 0 and missed 7.
+- Trained: [[88, 5], [6, 1]], caught 1 and missed 6.
+
+One mistake: the model called 6 higher-risk cases not higher risk, so someone relying on it would overlook them.
 
 Show both confusion matrices with labels `[0, 1]`. Explain one mistake in plain English. How many higher-risk cases did each model catch and miss?
 
