@@ -2,3 +2,7 @@ pypdf
 scikit-learn
 sentence-transformers
 numpy
+pandas
+langchain
+langchain-openai
+openai
