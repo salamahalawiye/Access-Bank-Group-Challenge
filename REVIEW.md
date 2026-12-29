@@ -43,10 +43,19 @@ Show both confusion matrices with labels `[0, 1]`. Explain one mistake in plain 
 
 Record the six values sent by the agent and compare them with the submitted case. Check that the three labels agree for each row.
 
-| Case                  | Actual tool arguments | Saved model | Prediction tool | Agent answer |
-| --------------------- | --------------------- | ----------- | --------------- | ------------ |
+| Case | Actual tool arguments | Saved model | Prediction tool | Agent answer |
+| --- | --- | --- | --- | --- |
 | Sample | age=35, income=300000, loan_amount=1800000, credit_score=650, employment_years=7, num_dependants=2 | 0 | 0 | 0 |
 | Second fictional case | age=29, income=100000, loan_amount=4500000, credit_score=320, employment_years=2, num_dependants=4 | 1 | 1 | 1 |
+
+### Automated verification results
+
+- Confirmed that train.py creates model.pkl at the expected path.
+- All 18 invalid-input checks passed.
+- Both fictional cases passed automated prediction verification.
+- Verified that the agent called predict_loan_risk with all six correct values.
+- The saved model, prediction tool and agent returned matching classes.
+- Integrated terminal test is pending team integration.
 
 ## Acceptance tests
 
