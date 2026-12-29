@@ -51,11 +51,19 @@ Record the six values sent by the agent and compare them with the submitted case
 ### Automated verification results
 
 - Confirmed that train.py creates model.pkl at the expected path.
-- All 18 invalid-input checks passed.
+- All 18 invalid-input tests passed through both interfaces (36/36 checks), including Pydantic ValidationError and ValueError checks.
 - Both fictional cases passed automated prediction verification.
 - Verified that the agent called predict_loan_risk with all six correct values.
 - The saved model, prediction tool and agent returned matching classes.
 - Integrated terminal test is pending team integration.
+
+### Feature importance analysis
+
+![Loan Risk Feature Importance](docs/feature_importance.png)
+
+Credit score (42.2%) and debt ratio (41.1%) are the most influential features in the trained model, accounting for 83.3% of its total feature importance.
+
+Income contributes indirectly through the debt ratio. These importance scores do not represent probabilities of default or prediction accuracy.
 
 ## Acceptance tests
 
