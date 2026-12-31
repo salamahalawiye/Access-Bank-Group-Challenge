@@ -6,3 +6,4 @@ pandas
 langchain
 langchain-openai
 openai
+'nstreamlit
