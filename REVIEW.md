@@ -8,10 +8,10 @@ Use the [challenge brief](README.md) for setup and roles. Everyone records their
 | -------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | --------------------------------- |
 | 1 · Terminal and integration          | Salamah Alawiye | No issue, virtual environment setup was easy                                                                                                                                         | 2        |                                   |
 | 2 · Data quality and features         | Salamah Alawiye | I noticed the `high_risk column ` is heavily imbalanced (`464` zeros vs. `36` ones), so a model could look accurate just by guessing `0`. Asides, this the dataset is clean | 3        |                                   |
-| 3 · Training and evaluation           | Lagundoye Hazeezat                | [ Issue #3] (https://github.com/salamahalawiye/Access-Bank-Group-Challenge/issues/3), [PR #2](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/pull/2) | 4 | On 100 test rows (7 higher risk), my model caught 1, missed 6 and gave 5 false alarms. Always predicting 0 missed all 7.|                                                                                        
+| 3 · Training and evaluation           | Lagundoye Hazeezat                | [ Issue #3] (https://github.com/salamahalawiye/Access-Bank-Group-Challenge/issues/3), [PR #2](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/pull/2) | 4 | On 100 test rows (7 higher risk), my tuned model caught 4, missed 3 and gave 6 false alarms. Always predicting 0 missed all 7.|                                                                                        
 | 4 · Prediction and verification | Esther Adeola Ogunjinmi | [Issue #4](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/issues/4), [PR #5](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/pull/5) | 5 | Verified both fictional cases in Colab. Model, tool and agent predictions matched. |
 | 5 · Document retrieval and embeddings | Afolabi Micheal | [Issue #7](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/issues/7), [PR #8](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/pull/8) | 6 | Implemented document retrieval for the Loan Guide and Salary Advance FAQ using TF-IDF and semantic embeddings. Added retrieval tests and verified that both documents were indexed, the G4 passage supporting the meaning of class 1 was retrieved, and FAQ question 13 supporting early repayment was retrieved. All three automated retrieval checks passed. |
-| 6 · Chat model and tool selection     |                 |                                                                                                                                                                                      | 1        |                                   |
+| 6 ·  Chat model and tool selection | Lagundoye Hazeezat | [Issue #9](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/issues/9), [PR #10](https://github.com/salamahalawiye/Access-Bank-Group-Challenge/pull/10) | 1 | With a case, the agent ran the model and showed the tool used. With the case cleared, it ran no tool and asked for one. Asked whether to lend, it refused to decide. 
 
 ## Data quality · Member 2
 
@@ -24,18 +24,18 @@ Use the [challenge brief](README.md) for setup and roles. Everyone records their
 Features in order: age, income, loan_amount, credit_score, employment_years, num_dependants, debt_ratio. Excluded: high_risk (the answer) and default_amount (unknown for a new case).
 
 Training: 371 class 0, 29 class 1. Test: 93 class 0, 7 class 1.
-Classifier: DecisionTreeClassifier(random_state=42).
+Classifier: tuned DecisionTreeClassifier (class_weight="balanced", max_depth=5, min_samples_leaf=5, random_state=42).
 
 | Classifier | Accuracy | Precision for 1 | Recall for 1 | Actual 1 predicted 0 | Actual 0 predicted 1 |
 |---|---|---|---|---|---|
 | Always predicts 0 | 0.93 | 0.00 (never predicts 1) | 0.00 | 7 | 0 |
-| Trained classifier | 0.89 | 0.17 | 0.14 | 6 | 5 |
+| Trained classifier | 0.91 | 0.40 | 0.57 | 3 | 6 |
 
 Confusion matrices, labels [0, 1] (rows are actual, columns are predicted):
 - Always 0: [[93, 0], [7, 0]], caught 0 and missed 7.
-- Trained: [[88, 5], [6, 1]], caught 1 and missed 6.
+- Trained: [[87, 6], [3, 4]], caught 4 and missed 3.
 
-One mistake: the model called 6 higher-risk cases not higher risk, so someone relying on it would overlook them.
+One mistake: the model called 3 higher-risk cases not higher risk, so someone relying on it would overlook them.
 
 Show both confusion matrices with labels `[0, 1]`. Explain one mistake in plain English. How many higher-risk cases did each model catch and miss?
 

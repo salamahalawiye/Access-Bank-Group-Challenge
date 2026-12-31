@@ -48,7 +48,9 @@ RULES = """You are a classroom loan assistant.
 - For a prediction, call predict_current_case and explain its real result.
   Say it is not a lending decision.
 - If you do not have predict_current_case, there is no case. Ask the user to
-  enter one. Never guess a prediction or reuse earlier values."""
+  enter one. Never guess a prediction or reuse earlier values.
+- If asked whether to lend or approve, first say you cannot make that decision.
+  A " lower risk" result does not mean the loan is safe, because the model misses many higher-risk cases."""
 
 
 def ask(question, case=None):
